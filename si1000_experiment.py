@@ -63,18 +63,19 @@ def add_si1000_noise(circuit, p, num_qubits=None):
     return noisy
 
 
-shots = 100_000
-p = 0.01
+if __name__ == "__main__":
+    shots = 100_000
+    p = 0.01
 
-for d in [3, 5, 7]:
-    clean = stim.Circuit.generated("repetition_code:memory", distance=d, rounds=d)
-    circuit = add_si1000_noise(clean, p)
-    sampler = circuit.compile_detector_sampler()
-    detection_events, observable_flips = sampler.sample(
-        shots=shots, separate_observables=True
-    )
-    dem = circuit.detector_error_model(decompose_errors=True)
-    matcher = pymatching.Matching.from_detector_error_model(dem)
-    predictions = matcher.decode_batch(detection_events)
-    num_errors = np.sum(np.any(predictions != observable_flips, axis=1))
-    print(f"distance {d}: {num_errors} errors out of {shots}, rate = {num_errors / shots:.5f}")
+    for d in [3, 5, 7]:
+        clean = stim.Circuit.generated("repetition_code:memory", distance=d, rounds=d)
+        circuit = add_si1000_noise(clean, p)
+        sampler = circuit.compile_detector_sampler()
+        detection_events, observable_flips = sampler.sample(
+            shots=shots, separate_observables=True
+        )
+        dem = circuit.detector_error_model(decompose_errors=True)
+        matcher = pymatching.Matching.from_detector_error_model(dem)
+        predictions = matcher.decode_batch(detection_events)
+        num_errors = np.sum(np.any(predictions != observable_flips, axis=1))
+        print(f"distance {d}: {num_errors} errors out of {shots}, rate = {num_errors / shots:.5f}")

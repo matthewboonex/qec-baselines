@@ -25,9 +25,9 @@ Logical error rates for the surface code from one run (100,000 shots per point):
 
 | p | d = 3 | d = 5 | d = 7 |
 |---|---|---|---|
-| 0.1% | 0.264% | 0.059% | 0.008% |
-| 0.4% | 3.87% | 3.21% | 2.60% |
-| 0.6% | 7.90% | 9.17% | 9.96% |
+| 0.1% | 0.277% | 0.060% | 0.008% |
+| 0.4% | 3.87% | 3.28% | 2.62% |
+| 0.6% | 7.82% | 9.09% | 9.84% |
 
 At p = 0.1%, going from distance 3 to distance 7 cuts the logical error rate by a factor of about 30. At p = 0.6%, the order reverses.
 
@@ -51,7 +51,7 @@ Each experiment stores a logical 0 and checks whether it survives:
 
 ## Noise model
 
-SI1000 is a superconducting-inspired noise model from Gidney, Newman, Fowler and Broughton (2021). Every rate is set relative to the two-qubit gate error rate p.
+SI1000 is a superconducting-inspired noise model from [Gidney, Newman, Fowler and Broughton (2021)](https://arxiv.org/abs/2108.10457). Every rate is set relative to the two-qubit gate error rate p.
 
 | Operation | Error rate |
 |---|---|
